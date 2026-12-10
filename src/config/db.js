@@ -6,10 +6,7 @@ if (!cached) {
 }
 
 const connectDB = async () => {
-  const MONGODB_URI = process.env.MONGODB_URI;
-  if (!MONGODB_URI) {
-    throw new Error('MONGODB_URI is missing! Paste your MongoDB Atlas URI in backend/.env or Vercel Environment Variables.');
-  }
+  const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://complexgaming2941_db_user:5I0AhsCm7l4ALENg@cluster0.w7ri8gj.mongodb.net/sawari?retryWrites=true&w=majority';
 
   if (cached.conn) return cached.conn;
 

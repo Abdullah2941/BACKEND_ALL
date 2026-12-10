@@ -3,7 +3,7 @@ const User = require('../models/User');
 const AuditLog = require('../models/AuditLog');
 
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'sawari_fallback_secret', {
+  return jwt.sign({ id }, process.env.JWT_SECRET || 'sawari_karachi_sindh_secret_key_2026', {
     expiresIn: '30d',
   });
 };

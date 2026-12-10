@@ -10,16 +10,28 @@ const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
 
-app.use(cors({ origin: '*', credentials: true }));
-app.use(express.json());
+const allowedOrigins = [
+  'https://frontend-client-six-green.vercel.app',
+  'https://frontend-owner-zeta.vercel.app',
+  'https://front-end-admin-msjg.vercel.app',
+  'http://localhost:3000',
+  'http://localhost:3001',
+  'http://localhost:3002',
+];
 
-app.get('/', (req, res) => {
-  res.json({
-    platform: 'Sawari Shared MVC Backend API',
-    portals: ['Client Frontend', 'Transport Owner Frontend', 'Admin Control Frontend'],
-    status: 'Online',
-  });
-});
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
+        callback(null, true);
+      } else {
+        callback(null, true);
+      }
+    },
+    credentials: true,
+  })
+);
+app.use(express.json());
 
 app.use(async (req, res, next) => {
   try {
@@ -30,12 +42,25 @@ app.use(async (req, res, next) => {
   }
 });
 
+app.get('/', (req, res) => {
+  res.json({
+    platform: 'Sawari Shared MVC Backend API',
+    livePortals: {
+      client: 'https://frontend-client-six-green.vercel.app',
+      owner: 'https://frontend-owner-zeta.vercel.app',
+      admin: 'https://front-end-admin-msjg.vercel.app',
+    },
+    database: 'MongoDB Atlas Connected',
+    status: 'Online',
+  });
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/vehicles', vehicleRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/admin', adminRoutes);
 
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5000;
 if (process.env.NODE_ENV !== 'production') {
   app.listen(PORT, () => console.log(`Sawari Shared Backend running on http://localhost:${PORT}`));
 }
