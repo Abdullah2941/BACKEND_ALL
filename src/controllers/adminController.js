@@ -174,18 +174,34 @@ exports.deleteVehicle = async (req, res) => {
 
 exports.seedDemoData = async (req, res) => {
   try {
-    const existingAdmin = await User.findOne({ email: 'admin@sawari.pk' });
+    const existingAdmin = await User.findOne({
+      email: { $in: ['sawari@admin.com', 'admin@sawari.pk'] },
+    });
     if (existingAdmin) {
+      existingAdmin.name = 'Sawari Sindh Admin';
+      existingAdmin.email = 'sawari@admin.com';
+      existingAdmin.phone = '0300-8200001';
+      existingAdmin.password = 'sawari@2941';
+      existingAdmin.role = 'admin';
+      existingAdmin.city = 'Karachi';
+      existingAdmin.isVerifiedOwner = true;
+      await existingAdmin.save();
+
       return res.json({
-        message: 'Demo data already exists! Use admin@sawari.pk / owner@sawari.pk / client@sawari.pk (Password123)',
+        message: 'Demo data already exists! Admin credentials have been updated.',
+        credentials: {
+          admin: 'sawari@admin.com / sawari@2941',
+          owner: 'owner@sawari.pk / Password123',
+          client: 'client@sawari.pk / Password123',
+        },
       });
     }
 
     const admin = await User.create({
       name: 'Sawari Sindh Admin',
-      email: 'admin@sawari.pk',
+      email: 'sawari@admin.com',
       phone: '0300-8200001',
-      password: 'Password123',
+      password: 'sawari@2941',
       role: 'admin',
       city: 'Karachi',
       isVerifiedOwner: true,
@@ -284,7 +300,7 @@ exports.seedDemoData = async (req, res) => {
     res.status(201).json({
       message: 'Seeded Karachi/Sindh Demo Data Successfully!',
       credentials: {
-        admin: 'admin@sawari.pk / Password123',
+        admin: 'sawari@admin.com / sawari@2941',
         owner: 'owner@sawari.pk / Password123',
         client: 'client@sawari.pk / Password123',
       },
